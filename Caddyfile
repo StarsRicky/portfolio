@@ -1,0 +1,14 @@
+{$PORTFOLIO_DOMAIN:localhost} {
+	root * {$PORTFOLIO_ROOT:/srv/portfolio}
+	encode zstd gzip
+
+	@files path /assets/* /art/*
+	handle @files {
+		file_server
+	}
+	
+	handle {
+		try_files {path} {path}.html /index.html
+		file_server
+	}
+}
